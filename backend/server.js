@@ -11,24 +11,31 @@ app.use(express.json());
 
 if (!admin.apps.length) {
   try {
+    if (!process.env.FIREBASE_SERVICE_ACCOUNT) {
+      throw new Error("Firebase service account not found");
+    }
+
     const serviceAccount = JSON.parse(process.env.FIREBASE_SERVICE_ACCOUNT);
 
     admin.initializeApp({
       credential: admin.credential.cert(serviceAccount),
-      databaseURL:
-        process.env.FIREBASE_DATABASE_URL ||
-        "https://smartgateway-backend-default-rtdb.firebaseio.com",
+      databaseURL: process.env.FIREBASE_DATABASE_URL,
     });
+
+    console.log("Firebase initialized with service account");
   } catch (error) {
-    console.log("Service account key not found, using default credentials");
+    console.error(
+      "Firebase init error → Using default credentials:",
+      error.message
+    );
+
     admin.initializeApp({
       credential: admin.credential.applicationDefault(),
-      databaseURL:
-        process.env.FIREBASE_DATABASE_URL ||
-        "https://smartgateway-backend-default-rtdb.firebaseio.com",
+      databaseURL: process.env.FIREBASE_DATABASE_URL,
     });
   }
 }
+
 
 const authRoutes = require("./routes/auth");
 const dataRoutes = require("./routes/data");
