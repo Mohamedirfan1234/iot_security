@@ -3,46 +3,45 @@ const cors = require("cors");
 const admin = require("firebase-admin");
 const dotenv = require("dotenv");
 
-
 dotenv.config();
 
 const app = express();
 app.use(cors());
 app.use(express.json());
 
-
 if (!admin.apps.length) {
   try {
- 
     const serviceAccount = JSON.parse(process.env.FIREBASE_SERVICE_ACCOUNT);
 
     admin.initializeApp({
       credential: admin.credential.cert(serviceAccount),
-      databaseURL: process.env.FIREBASE_DATABASE_URL || "https://smartgateway-backend-default-rtdb.firebaseio.com",
+      databaseURL:
+        process.env.FIREBASE_DATABASE_URL ||
+        "https://smartgateway-backend-default-rtdb.firebaseio.com",
     });
   } catch (error) {
-    
     console.log("Service account key not found, using default credentials");
     admin.initializeApp({
       credential: admin.credential.applicationDefault(),
-      databaseURL: process.env.FIREBASE_DATABASE_URL || "https://smartgateway-backend-default-rtdb.firebaseio.com",
+      databaseURL:
+        process.env.FIREBASE_DATABASE_URL ||
+        "https://smartgateway-backend-default-rtdb.firebaseio.com",
     });
   }
 }
 
-
 const authRoutes = require("./routes/auth");
 const dataRoutes = require("./routes/data");
-
 
 app.use("/api/auth", authRoutes);
 app.use("/api", dataRoutes);
 
-
 app.get("/api/health", (req, res) => {
-  res.json({ message: "Smart Gateway IoT Backend is running!", timestamp: new Date().toISOString() });
+  res.json({
+    message: "Smart Gateway IoT Backend is running!",
+    timestamp: new Date().toISOString(),
+  });
 });
-
 
 async function verifyToken(req, res, next) {
   const token = req.headers.authorization?.split(" ")[1];
@@ -57,22 +56,20 @@ async function verifyToken(req, res, next) {
   }
 }
 
-
 app.get("/api/profile", verifyToken, (req, res) => {
   res.json({ message: "Secure profile data", user: req.user });
 });
-
 
 app.post("/api/data", verifyToken, async (req, res) => {
   const { sensor, value } = req.body;
 
   try {
     const db = admin.database();
-    await db.ref("iotData").push({ 
-      sensor, 
-      value, 
+    await db.ref("iotData").push({
+      sensor,
+      value,
       user: req.user.uid,
-      timestamp: admin.database.ServerValue.TIMESTAMP 
+      timestamp: admin.database.ServerValue.TIMESTAMP,
     });
     res.json({ message: "Data stored successfully" });
   } catch (err) {
@@ -81,7 +78,8 @@ app.post("/api/data", verifyToken, async (req, res) => {
   }
 });
 
-const PORT = process.env.PORT || 5000;
+const PORT = process.env.PORT;
+
 app.listen(PORT, () => {
   console.log(` Smart Gateway IoT Backend running on port ${PORT}`);
   console.log(` Health check: http://localhost:${PORT}/api/health`);
