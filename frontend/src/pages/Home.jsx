@@ -8,7 +8,6 @@ import {
   ClockIcon,
   SignalIcon,
   BoltIcon,
-  CheckCircleIcon,
 } from "@heroicons/react/24/solid";
 import { useState, useEffect } from "react";
 
@@ -53,605 +52,294 @@ export default function Home() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-50 to-blue-50">
-      {/* Full-screen Header */}
-      <div className="bg-white shadow-lg border-b border-gray-200">
-        <div className="w-full px-6 py-6">
-          <div className="flex flex-col xl:flex-row xl:items-center xl:justify-between gap-6">
-            <div>
-              <h1 className="text-3xl xl:text-4xl font-bold text-slate-800 mb-2">
+    <div className="min-h-screen bg-slate-50">
+      {/* Dashboard Header */}
+      <div className="bg-white shadow-sm border-b border-slate-200 sticky top-0 md:relative z-40">
+        <div className="w-full px-4 sm:px-6 py-4 sm:py-6">
+          <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 sm:gap-6">
+            <div className="text-center lg:text-left">
+              <h1 className="text-2xl sm:text-3xl font-black text-slate-900 mb-1">
                 IoT Health Dashboard
               </h1>
-              <p className="text-lg text-slate-600">
-                Real-time Device Monitoring with Advanced Security
+              <p className="text-sm sm:text-base text-slate-500 font-medium">
+                Real-time Monitoring & Security Protocol
               </p>
             </div>
             
-            <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4">
+            <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-end gap-4">
               {/* Security Mode Switcher */}
-              <div className="flex items-center gap-3">
-                <span className="text-sm font-medium text-slate-600">Security Mode:</span>
-                <div className="flex gap-2">
+              <div className="flex flex-col sm:flex-row items-center gap-3 bg-slate-50 p-2 rounded-2xl border border-slate-100">
+                <span className="text-[10px] uppercase tracking-widest font-black text-slate-400">Security Level</span>
+                <div className="flex gap-1">
                   {[
-                    { id: 1, name: "None", color: "red", emoji: "🔓" },
+                    { id: 1, name: "Off", color: "red", emoji: "🔓" },
                     { id: 2, name: "AES", color: "yellow", emoji: "🔒" },
                     { id: 3, name: "HMAC", color: "green", emoji: "🛡️" }
                   ].map((mode) => (
                     <motion.button
                       key={mode.id}
                       onClick={() => setSecurityMode(mode.id)}
-                      className={`px-3 py-2 rounded-lg text-xs font-medium transition-all ${
+                      className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 ${
                         securityMode === mode.id
-                          ? `bg-${mode.color}-100 text-${mode.color}-800 border-2 border-${mode.color}-300`
-                          : 'bg-gray-100 text-gray-600 border-2 border-transparent hover:bg-gray-200'
+                          ? `bg-white text-slate-900 shadow-md ring-1 ring-slate-200`
+                          : 'text-slate-400 hover:text-slate-600'
                       }`}
-                      whileHover={{ scale: 1.05 }}
                       whileTap={{ scale: 0.95 }}
                     >
-                      {mode.emoji} {mode.name}
+                      <span>{mode.emoji}</span>
+                      <span className="hidden sm:inline">{mode.name}</span>
                     </motion.button>
                   ))}
                 </div>
               </div>
               
-              <div className="flex items-center gap-2 text-sm text-slate-500">
-                <ClockIcon className="h-4 w-4" />
-                {currentTime.toLocaleTimeString()}
+              <div className="flex items-center gap-2 text-xs font-bold text-slate-400 bg-slate-50 px-3 py-2 rounded-xl border border-slate-100">
+                <ClockIcon className="h-3.5 w-3.5" />
+                {currentTime.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' })}
               </div>
             </div>
           </div>
         </div>
       </div>
 
-      <div className="w-full px-6 py-6 space-y-8">
+      <div className="max-w-[1600px] mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-6 sm:space-y-8">
         {/* Real-time Health Data Cards */}
         <motion.div
-          className="grid grid-cols-1 md:grid-cols-3 gap-6"
+          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6"
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.2 }}
         >
           {/* Heart Rate Card */}
-          <motion.div
-            className="bg-white rounded-xl shadow-lg border border-slate-200 p-6"
-            whileHover={{ y: -5 }}
-          >
-            <div className="flex items-center justify-between mb-4">
-              <div className="flex items-center gap-3">
-                <div className="p-3 bg-red-100 rounded-full">
-                  <HeartIcon className="h-6 w-6 text-red-600" />
-                </div>
-                <div>
-                  <h3 className="text-lg font-semibold text-slate-900">Heart Rate</h3>
-                  <p className="text-sm text-slate-500">BPM</p>
-                </div>
+          <div className="bg-white rounded-3xl shadow-sm border border-slate-200 p-6 sm:p-8 relative overflow-hidden group hover:shadow-xl transition-shadow">
+            <div className="absolute top-0 right-0 p-4">
+               <div className="flex items-center gap-1.5 px-2 py-1 bg-red-50 text-red-600 rounded-full animate-pulse">
+                  <div className="w-1.5 h-1.5 bg-red-600 rounded-full"></div>
+                  <span className="text-[10px] font-black uppercase tracking-tighter">Live</span>
+               </div>
+            </div>
+            <div className="flex items-center gap-4 mb-8">
+              <div className="p-4 bg-red-50 text-red-600 rounded-2xl group-hover:scale-110 transition-transform">
+                <HeartIcon className="h-8 w-8" />
               </div>
-              <div className="flex items-center gap-1 text-green-600">
-                <SignalIcon className="h-4 w-4" />
-                <span className="text-xs font-medium">Live</span>
+              <div>
+                <h3 className="text-xl font-black text-slate-900">Heart Rate</h3>
+                <p className="text-xs font-bold text-slate-400 uppercase tracking-widest">Beats Per Minute</p>
               </div>
             </div>
-            
-            <div className="text-center">
-              <motion.div
-                className="text-4xl font-bold text-slate-900 mb-2"
-                key={healthData.heartRate}
-                initial={{ scale: 1.2 }}
-                animate={{ scale: 1 }}
-                transition={{ duration: 0.3 }}
-              >
-                {healthData.heartRate}
-              </motion.div>
-              <div className="text-sm text-slate-500">
-                Last update: {healthData.lastUpdate.toLocaleTimeString()}
+            <div className="flex items-end justify-between">
+              <span className="text-6xl font-black text-slate-900 tracking-tighter">{healthData.heartRate}</span>
+              <div className="text-right pb-1">
+                <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest">Update Frequency</p>
+                <p className="text-xs font-bold text-slate-600">Every 5 Seconds</p>
               </div>
             </div>
-          </motion.div>
+          </div>
 
-          {/* SpO2 Card */}
-          <motion.div
-            className="bg-white rounded-xl shadow-lg border border-slate-200 p-6"
-            whileHover={{ y: -5 }}
-          >
-            <div className="flex items-center justify-between mb-4">
-              <div className="flex items-center gap-3">
-                <div className="p-3 bg-blue-100 rounded-full">
-                  <EyeIcon className="h-6 w-6 text-blue-600" />
-                </div>
-                <div>
-                  <h3 className="text-lg font-semibold text-slate-900">Blood Oxygen</h3>
-                  <p className="text-sm text-slate-500">SpO2 %</p>
-                </div>
+          {/* Blood Oxygen Card */}
+          <div className="bg-white rounded-3xl shadow-sm border border-slate-200 p-6 sm:p-8 relative overflow-hidden group hover:shadow-xl transition-shadow">
+            <div className="absolute top-0 right-0 p-4">
+               <div className="flex items-center gap-1.5 px-2 py-1 bg-blue-50 text-blue-600 rounded-full">
+                  <div className="w-1.5 h-1.5 bg-blue-600 rounded-full"></div>
+                  <span className="text-[10px] font-black uppercase tracking-tighter">Active</span>
+               </div>
+            </div>
+            <div className="flex items-center gap-4 mb-8">
+              <div className="p-4 bg-blue-50 text-blue-600 rounded-2xl group-hover:scale-110 transition-transform">
+                <EyeIcon className="h-8 w-8" />
               </div>
-              <div className="flex items-center gap-1 text-green-600">
-                <SignalIcon className="h-4 w-4" />
-                <span className="text-xs font-medium">Live</span>
+              <div>
+                <h3 className="text-xl font-black text-slate-900">SpO2 Level</h3>
+                <p className="text-xs font-bold text-slate-400 uppercase tracking-widest">Blood Oxygen %</p>
               </div>
             </div>
-            
-            <div className="text-center">
-              <motion.div
-                className="text-4xl font-bold text-slate-900 mb-2"
-                key={healthData.spo2}
-                initial={{ scale: 1.2 }}
-                animate={{ scale: 1 }}
-                transition={{ duration: 0.3 }}
-              >
-                {healthData.spo2}%
-              </motion.div>
-              <div className="text-sm text-slate-500">
-                Last update: {healthData.lastUpdate.toLocaleTimeString()}
+            <div className="flex items-end justify-between">
+              <span className="text-6xl font-black text-slate-900 tracking-tighter">{healthData.spo2}<span className="text-2xl text-slate-300 ml-1">%</span></span>
+              <div className="text-right pb-1">
+                <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest">Oxygen Saturation</p>
+                <p className="text-xs font-bold text-slate-600">Optimal Range</p>
               </div>
             </div>
-          </motion.div>
+          </div>
 
           {/* Temperature Card */}
-          <motion.div
-            className="bg-white rounded-xl shadow-lg border border-slate-200 p-6"
-            whileHover={{ y: -5 }}
-          >
-            <div className="flex items-center justify-between mb-4">
-              <div className="flex items-center gap-3">
-                <div className="p-3 bg-orange-100 rounded-full">
-                  <SunIcon className="h-6 w-6 text-orange-600" />
-                </div>
-                <div>
-                  <h3 className="text-lg font-semibold text-slate-900">Temperature</h3>
-                  <p className="text-sm text-slate-500">°C</p>
-                </div>
+          <div className="bg-white rounded-3xl shadow-sm border border-slate-200 p-6 sm:p-8 relative overflow-hidden group hover:shadow-xl transition-shadow sm:col-span-2 lg:col-span-1">
+            <div className="absolute top-0 right-0 p-4">
+               <div className="flex items-center gap-1.5 px-2 py-1 bg-orange-50 text-orange-600 rounded-full">
+                  <div className="w-1.5 h-1.5 bg-orange-600 rounded-full"></div>
+                  <span className="text-[10px] font-black uppercase tracking-tighter">Stable</span>
+               </div>
+            </div>
+            <div className="flex items-center gap-4 mb-8">
+              <div className="p-4 bg-orange-50 text-orange-600 rounded-2xl group-hover:scale-110 transition-transform">
+                <SunIcon className="h-8 w-8" />
               </div>
-              <div className="flex items-center gap-1 text-green-600">
-                <SignalIcon className="h-4 w-4" />
-                <span className="text-xs font-medium">Live</span>
+              <div>
+                <h3 className="text-xl font-black text-slate-900">Body Temp</h3>
+                <p className="text-xs font-bold text-slate-400 uppercase tracking-widest">Celsius (°C)</p>
               </div>
             </div>
-            
-            <div className="text-center">
+            <div className="flex items-end justify-between">
+              <span className="text-6xl font-black text-slate-900 tracking-tighter">{healthData.temperature.toFixed(1)}<span className="text-2xl text-slate-300 ml-1">°</span></span>
+              <div className="text-right pb-1">
+                <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest">Surface Temp</p>
+                <p className="text-xs font-bold text-slate-600">Normal State</p>
+              </div>
+            </div>
+          </div>
+        </motion.div>
+
+        {/* Data Flow Visualization */}
+        <div className="grid grid-cols-1 xl:grid-cols-3 gap-6 sm:gap-8">
+           <div className="xl:col-span-2 space-y-6">
               <motion.div
-                className="text-4xl font-bold text-slate-900 mb-2"
-                key={healthData.temperature.toFixed(1)}
-                initial={{ scale: 1.2 }}
-                animate={{ scale: 1 }}
-                transition={{ duration: 0.3 }}
+                className="bg-white rounded-[2rem] shadow-xl border border-slate-200 p-6 sm:p-10 relative overflow-hidden"
+                initial={{ opacity: 0, x: -20 }}
+                animate={{ opacity: 1, x: 0 }}
               >
-                {healthData.temperature.toFixed(1)}°C
+                <div className="flex flex-col sm:flex-row items-center justify-between mb-10 gap-4">
+                  <div>
+                    <h2 className="text-2xl font-black text-slate-900">
+                      Live Protocol Flow
+                    </h2>
+                    <p className="text-sm font-bold text-slate-400 uppercase tracking-widest mt-1">
+                      Visualizing End-to-End Security Architecture
+                    </p>
+                  </div>
+                  <div className="px-4 py-2 bg-slate-900 text-white rounded-xl text-xs font-black uppercase tracking-widest">
+                    Encryption Active
+                  </div>
+                </div>
+
+                {/* Mobile Scrolled / Desktop Stays Flow */}
+                <div className="relative bg-slate-50 rounded-3xl p-6 sm:p-10 border border-slate-100 overflow-x-auto no-scrollbar">
+                   <div className="flex items-start lg:items-center justify-between gap-6 sm:gap-10 min-w-max lg:min-w-0">
+                      {[
+                        { icon: "📡", label: "ESP32", id: "Source" },
+                        { icon: "🤝", label: "TLS", id: "Handshake" },
+                        { icon: securityMode >= 2 ? "🔒" : "🔓", label: "AES-256", id: securityMode >= 2 ? "Active" : "Bypass" },
+                        { icon: securityMode === 3 ? "🛡️" : "⚠️", label: "HMAC", id: securityMode === 3 ? "Verified" : "Bypass" },
+                        { icon: "☁️", label: "CLOUD", id: "Storage" }
+                      ].map((step, i, arr) => (
+                        <div key={i} className="flex items-center gap-6 sm:gap-10">
+                           <div className="flex flex-col items-center gap-3">
+                              <motion.div 
+                                className={`w-16 h-16 sm:w-20 sm:h-20 bg-white rounded-3xl shadow-xl flex items-center justify-center text-3xl sm:text-4xl border-2 ${i === 2 && securityMode < 2 ? 'border-red-100' : 'border-emerald-50'}`}
+                                animate={i === 2 && securityMode >= 2 ? {
+                                  boxShadow: ["0 0 0 0 rgba(16, 185, 129, 0.2)", "0 0 0 15px rgba(16, 185, 129, 0)", "0 0 0 0 rgba(16, 185, 129, 0.2)"]
+                                } : {}}
+                                transition={{ duration: 2, repeat: Infinity }}
+                              >
+                                {step.icon}
+                              </motion.div>
+                              <div className="text-center">
+                                <p className="text-sm font-black text-slate-900 uppercase">{step.label}</p>
+                                <p className="text-[10px] font-black text-slate-400 uppercase tracking-tighter">{step.id}</p>
+                              </div>
+                           </div>
+                           {i < arr.length - 1 && (
+                             <div className="text-slate-300 font-bold text-2xl mb-10 lg:mb-0">→</div>
+                           )}
+                        </div>
+                      ))}
+                   </div>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-8">
+                   <div className="p-5 bg-slate-50 rounded-2xl border border-slate-100">
+                      <h4 className="text-[10px] font-black text-red-500 uppercase tracking-[0.2em] mb-2">Original State</h4>
+                      <div className="font-mono text-xs text-slate-500 break-all bg-white p-3 rounded-xl border border-slate-200">
+                         {`{"bp":120,"hr":${healthData.heartRate}...}`}
+                      </div>
+                   </div>
+                   <div className="p-5 bg-slate-50 rounded-2xl border border-slate-100">
+                      <h4 className="text-[10px] font-black text-yellow-600 uppercase tracking-[0.2em] mb-2">After AES-256</h4>
+                      <div className="font-mono text-xs text-slate-500 break-all bg-white p-3 rounded-xl border border-slate-200">
+                         {securityMode >= 2 ? "a8f5f16714474..." : "ENCRYPTION_DISABLED"}
+                      </div>
+                   </div>
+                   <div className="p-5 bg-slate-50 rounded-2xl border border-slate-100">
+                      <h4 className="text-[10px] font-black text-emerald-600 uppercase tracking-[0.2em] mb-2">Final integrity</h4>
+                      <div className="font-mono text-xs text-slate-500 break-all bg-white p-3 rounded-xl border border-slate-200">
+                         {securityMode === 3 ? "HMAC_VERIFIED_SHA256" : "NO_INTEGRITY_CHECK"}
+                      </div>
+                   </div>
+                </div>
               </motion.div>
-              <div className="text-sm text-slate-500">
-                Last update: {healthData.lastUpdate.toLocaleTimeString()}
-              </div>
-            </div>
-          </motion.div>
-        </motion.div>
+           </div>
 
-        {/* Animated Data Flow Visualization */}
-        <motion.div
-          className="bg-white rounded-2xl shadow-xl border border-slate-200 p-8"
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.4 }}
-        >
-          <div className="text-center mb-8">
-            <h2 className="text-2xl font-bold text-slate-900 mb-2">
-              🔄 Live Data Flow Visualization
-            </h2>
-            <p className="text-slate-600">
-              Watch how your health data travels through security layers
-            </p>
-          </div>
-
-          {/* Compact Horizontal Data Flow */}
-          <div className="relative bg-gradient-to-r from-blue-50 via-indigo-50 to-purple-50 rounded-2xl p-8 overflow-hidden">
-            {/* Animated Background Particles */}
-            <div className="absolute inset-0">
-              {[...Array(6)].map((_, i) => (
-                <motion.div
-                  key={i}
-                  className="absolute w-2 h-2 bg-blue-300 rounded-full opacity-30"
-                  animate={{
-                    x: [50, 350, 650, 850],
-                    y: [20 + i * 15, 30 + i * 15, 20 + i * 15, 30 + i * 15],
-                    opacity: [0, 1, 1, 0]
-                  }}
-                  transition={{
-                    duration: 4,
-                    repeat: Infinity,
-                    delay: i * 0.5,
-                    ease: "linear"
-                  }}
-                />
-              ))}
-            </div>
-
-            <div className="relative z-10">
-              {/* Horizontal Flow Chain - Equal Sized Boxes */}
-              <div className="flex items-center justify-center gap-4 px-4">
-                
-                {/* ESP32 Source */}
-                <motion.div 
-                  className="flex-shrink-0 text-center p-4 rounded-3xl bg-white/50 backdrop-blur-sm border-2 border-blue-200 w-32"
-                  animate={{ 
-                    scale: [1, 1.05, 1],
-                    borderColor: ["rgba(59, 130, 246, 0.3)", "rgba(59, 130, 246, 0.8)", "rgba(59, 130, 246, 0.3)"]
-                  }}
-                  transition={{ duration: 2, repeat: Infinity }}
-                >
-                  <motion.div 
-                    className="w-16 h-16 bg-gradient-to-br from-blue-500 to-blue-600 rounded-2xl flex items-center justify-center mb-3 shadow-xl mx-auto"
-                    animate={{ 
-                      boxShadow: [
-                        "0 0 0 0 rgba(59, 130, 246, 0.4)", 
-                        "0 0 0 12px rgba(59, 130, 246, 0)", 
-                        "0 0 0 0 rgba(59, 130, 246, 0.4)"
-                      ]
-                    }}
-                    transition={{ duration: 2, repeat: Infinity }}
-                  >
-                    <span className="text-2xl">📡</span>
-                  </motion.div>
-                  <h4 className="text-sm font-bold text-slate-900 mb-2">ESP32</h4>
-                  <div className="text-xs bg-red-100 text-red-700 px-2 py-1 rounded-full border border-red-200">
-                    HR:{healthData.heartRate}
+           <div className="space-y-6">
+              <motion.div
+                className="bg-slate-900 rounded-[2rem] p-8 sm:p-10 text-white h-full relative overflow-hidden group"
+                initial={{ opacity: 0, x: 20 }}
+                animate={{ opacity: 1, x: 0 }}
+              >
+                <div className="absolute top-0 right-0 w-64 h-64 bg-blue-500/10 rounded-full blur-[80px] -translate-y-12 translate-x-12"></div>
+                <div className="relative z-10">
+                  <div className="flex items-center gap-3 mb-8">
+                     <div className="w-12 h-12 bg-white/10 rounded-2xl flex items-center justify-center">
+                        <ShieldCheckIcon className="h-6 w-6 text-blue-400" />
+                     </div>
+                     <h3 className="text-xl font-black">Security Summary</h3>
                   </div>
-                </motion.div>
+                  
+                  <div className="space-y-6">
+                     <div className="bg-white/5 rounded-2xl p-6 border border-white/10">
+                        <div className="flex items-center justify-between mb-2">
+                           <span className="text-xs font-black text-slate-400 uppercase tracking-[0.2em]">Current Level</span>
+                           <span className={`text-[10px] font-black px-2 py-0.5 rounded-full uppercase tracking-tighter ${
+                             securityMode === 1 ? 'bg-red-500/20 text-red-400' :
+                             securityMode === 2 ? 'bg-yellow-500/20 text-yellow-400' :
+                             'bg-emerald-500/20 text-emerald-400'
+                           }`}>
+                             Level {securityMode}/3
+                           </span>
+                        </div>
+                        <p className="text-lg font-black text-white">{getSecurityStatus().name}</p>
+                        <p className="text-sm text-slate-400 font-medium mt-1">{getSecurityStatus().status}</p>
+                     </div>
 
-                {/* Flow Arrow 1 */}
-                <motion.div
-                  animate={{ x: [0, 12, 0], scale: [1, 1.2, 1] }}
-                  transition={{ duration: 1.5, repeat: Infinity }}
-                  className="text-blue-500 text-2xl font-bold"
-                >
-                  →
-                </motion.div>
-
-                {/* TLS Handshake */}
-                <motion.div 
-                  className="flex-shrink-0 text-center p-4 rounded-3xl bg-white/50 backdrop-blur-sm border-2 border-indigo-200 w-32"
-                  animate={{ 
-                    borderColor: ["rgba(99, 102, 241, 0.3)", "rgba(99, 102, 241, 0.8)", "rgba(99, 102, 241, 0.3)"]
-                  }}
-                  transition={{ duration: 2, repeat: Infinity }}
-                >
-                  <motion.div 
-                    className="w-16 h-16 bg-gradient-to-br from-indigo-500 to-indigo-600 rounded-2xl flex items-center justify-center mb-3 shadow-xl mx-auto"
-                    animate={{ 
-                      rotate: [0, 360],
-                      boxShadow: [
-                        "0 0 0 0 rgba(99, 102, 241, 0.4)", 
-                        "0 0 0 12px rgba(99, 102, 241, 0)", 
-                        "0 0 0 0 rgba(99, 102, 241, 0.4)"
-                      ]
-                    }}
-                    transition={{ 
-                      rotate: { duration: 3, repeat: Infinity, ease: "linear" },
-                      boxShadow: { duration: 2, repeat: Infinity }
-                    }}
-                  >
-                    <span className="text-2xl">🤝</span>
-                  </motion.div>
-                  <h4 className="text-sm font-bold text-slate-900 mb-2">TLS</h4>
-                  <div className="text-xs bg-indigo-100 text-indigo-700 px-2 py-1 rounded-full border border-indigo-200">
-                    Handshake
+                     <div className="space-y-3">
+                        <p className="text-[10px] font-black text-slate-500 uppercase tracking-widest pl-2">Security Checklist</p>
+                        {[
+                          { label: "Hardware Auth", ok: true },
+                          { label: "AES encryption", ok: securityMode >= 2 },
+                          { label: "HMAC integrity", ok: securityMode === 3 },
+                          { label: "TLS handshake", ok: true }
+                        ].map((item, i) => (
+                          <div key={i} className="flex items-center justify-between bg-white/5 p-4 rounded-xl border border-white/5">
+                             <span className="text-sm font-bold text-slate-300">{item.label}</span>
+                             <div className={`w-2 h-2 rounded-full ${item.ok ? 'bg-emerald-500 shadow-[0_0_10px_rgba(16,185,129,0.5)]' : 'bg-red-500'}`}></div>
+                          </div>
+                        ))}
+                     </div>
                   </div>
-                </motion.div>
-
-                {/* Flow Arrow 2 */}
-                <motion.div
-                  animate={{ x: [0, 12, 0], scale: [1, 1.2, 1] }}
-                  transition={{ duration: 1.5, repeat: Infinity, delay: 0.3 }}
-                  className="text-indigo-500 text-2xl font-bold"
-                >
-                  →
-                </motion.div>
-
-                {/* AES Encryption */}
-                <motion.div 
-                  className={`flex-shrink-0 text-center p-4 rounded-3xl bg-white/50 backdrop-blur-sm border-2 transition-all duration-500 w-32 ${
-                    securityMode >= 2 ? 'border-yellow-300' : 'border-gray-300'
-                  }`}
-                  animate={securityMode >= 2 ? {
-                    borderColor: ["rgba(251, 191, 36, 0.3)", "rgba(251, 191, 36, 0.9)", "rgba(251, 191, 36, 0.3)"],
-                    scale: [1, 1.02, 1]
-                  } : {
-                    borderColor: ["rgba(156, 163, 175, 0.3)", "rgba(156, 163, 175, 0.6)", "rgba(156, 163, 175, 0.3)"]
-                  }}
-                  transition={{ duration: 2, repeat: Infinity }}
-                >
-                  <motion.div 
-                    className={`w-16 h-16 rounded-2xl flex items-center justify-center mb-3 shadow-xl mx-auto ${
-                      securityMode >= 2 ? 'bg-gradient-to-br from-yellow-500 to-orange-500' : 'bg-gray-400'
-                    }`}
-                    animate={securityMode >= 2 ? { 
-                      scale: [1, 1.15, 1],
-                      boxShadow: [
-                        "0 0 0 0 rgba(251, 191, 36, 0.4)", 
-                        "0 0 0 15px rgba(251, 191, 36, 0)", 
-                        "0 0 0 0 rgba(251, 191, 36, 0.4)"
-                      ]
-                    } : {
-                      scale: [1, 1.05, 1]
-                    }}
-                    transition={{ duration: 1.5, repeat: Infinity }}
-                  >
-                    <span className="text-2xl">{securityMode >= 2 ? '🔒' : '🔓'}</span>
-                  </motion.div>
-                  <h4 className="text-sm font-bold text-slate-900 mb-2">AES-256</h4>
-                  <div className={`text-xs px-2 py-1 rounded-full border ${
-                    securityMode >= 2 ? 'bg-yellow-100 text-yellow-700 border-yellow-200' : 'bg-gray-100 text-gray-600 border-gray-200'
-                  }`}>
-                    {securityMode >= 2 ? 'Encrypted' : 'Disabled'}
-                  </div>
-                </motion.div>
-
-                {/* Flow Arrow 3 */}
-                <motion.div
-                  animate={{ x: [0, 12, 0], scale: [1, 1.2, 1] }}
-                  transition={{ duration: 1.5, repeat: Infinity, delay: 0.6 }}
-                  className={`text-2xl font-bold ${securityMode >= 2 ? 'text-yellow-500' : 'text-gray-400'}`}
-                >
-                  →
-                </motion.div>
-
-                {/* HMAC Integrity */}
-                <motion.div 
-                  className={`flex-shrink-0 text-center p-4 rounded-3xl bg-white/50 backdrop-blur-sm border-2 transition-all duration-500 w-32 ${
-                    securityMode === 3 ? 'border-green-300' : 'border-gray-300'
-                  }`}
-                  animate={securityMode === 3 ? {
-                    borderColor: ["rgba(34, 197, 94, 0.3)", "rgba(34, 197, 94, 0.9)", "rgba(34, 197, 94, 0.3)"],
-                    scale: [1, 1.02, 1]
-                  } : {
-                    borderColor: ["rgba(156, 163, 175, 0.3)", "rgba(156, 163, 175, 0.6)", "rgba(156, 163, 175, 0.3)"]
-                  }}
-                  transition={{ duration: 2, repeat: Infinity, delay: 0.3 }}
-                >
-                  <motion.div 
-                    className={`w-16 h-16 rounded-2xl flex items-center justify-center mb-3 shadow-xl mx-auto ${
-                      securityMode === 3 ? 'bg-gradient-to-br from-green-500 to-emerald-500' : 'bg-gray-400'
-                    }`}
-                    animate={securityMode === 3 ? { 
-                      scale: [1, 1.15, 1],
-                      boxShadow: [
-                        "0 0 0 0 rgba(34, 197, 94, 0.4)", 
-                        "0 0 0 15px rgba(34, 197, 94, 0)", 
-                        "0 0 0 0 rgba(34, 197, 94, 0.4)"
-                      ]
-                    } : {
-                      scale: [1, 1.05, 1]
-                    }}
-                    transition={{ duration: 1.5, repeat: Infinity, delay: 0.5 }}
-                  >
-                    <span className="text-2xl">{securityMode === 3 ? '🛡️' : '⚠️'}</span>
-                  </motion.div>
-                  <h4 className="text-sm font-bold text-slate-900 mb-2">HMAC</h4>
-                  <div className={`text-xs px-2 py-1 rounded-full border ${
-                    securityMode === 3 ? 'bg-green-100 text-green-700 border-green-200' : 'bg-gray-100 text-gray-600 border-gray-200'
-                  }`}>
-                    {securityMode === 3 ? 'Verified' : 'Disabled'}
-                  </div>
-                </motion.div>
-
-                {/* Flow Arrow 4 */}
-                <motion.div
-                  animate={{ x: [0, 12, 0], scale: [1, 1.2, 1] }}
-                  transition={{ duration: 1.5, repeat: Infinity, delay: 0.9 }}
-                  className={`text-2xl font-bold ${securityMode === 3 ? 'text-green-500' : 'text-gray-400'}`}
-                >
-                  →
-                </motion.div>
-
-                {/* Cloud Database */}
-                <motion.div 
-                  className="flex-shrink-0 text-center p-4 rounded-3xl bg-white/50 backdrop-blur-sm border-2 border-purple-200 w-32"
-                  animate={{ 
-                    scale: [1, 1.05, 1],
-                    borderColor: ["rgba(147, 51, 234, 0.3)", "rgba(147, 51, 234, 0.8)", "rgba(147, 51, 234, 0.3)"]
-                  }}
-                  transition={{ duration: 2, repeat: Infinity, delay: 1.2 }}
-                >
-                  <motion.div 
-                    className="w-16 h-16 bg-gradient-to-br from-purple-500 to-purple-600 rounded-2xl flex items-center justify-center mb-3 shadow-xl mx-auto"
-                    animate={{ 
-                      boxShadow: [
-                        "0 0 0 0 rgba(147, 51, 234, 0.4)", 
-                        "0 0 0 12px rgba(147, 51, 234, 0)", 
-                        "0 0 0 0 rgba(147, 51, 234, 0.4)"
-                      ]
-                    }}
-                    transition={{ duration: 2, repeat: Infinity, delay: 1.5 }}
-                  >
-                    <span className="text-2xl">☁️</span>
-                  </motion.div>
-                  <h4 className="text-sm font-bold text-slate-900 mb-2">Database</h4>
-                  <div className={`text-xs px-2 py-1 rounded-full border ${
-                    securityMode === 3 ? 'bg-green-100 text-green-700 border-green-200' :
-                    securityMode === 2 ? 'bg-yellow-100 text-yellow-700 border-yellow-200' :
-                    'bg-red-100 text-red-700 border-red-200'
-                  }`}>
-                    {getSecurityStatus().status}
-                  </div>
-                </motion.div>
-              </div>
-
-              {/* Data Transformation Display */}
-              <div className="mt-6 grid grid-cols-1 md:grid-cols-3 gap-4">
-                {/* Raw Data */}
-                <motion.div 
-                  className="bg-white/80 backdrop-blur-sm rounded-xl p-4 border"
-                  animate={{ 
-                    borderColor: ["rgba(239, 68, 68, 0.3)", "rgba(239, 68, 68, 0.6)", "rgba(239, 68, 68, 0.3)"]
-                  }}
-                  transition={{ duration: 2, repeat: Infinity }}
-                >
-                  <h5 className="text-sm font-bold text-red-700 mb-2">📡 Raw Data</h5>
-                  <div className="text-xs font-mono text-slate-600">
-                    HR: {healthData.heartRate} BPM<br/>
-                    SpO2: {healthData.spo2}%<br/>
-                    Temp: {healthData.temperature.toFixed(1)}°C
-                  </div>
-                </motion.div>
-
-                {/* AES Encrypted */}
-                <motion.div 
-                  className={`backdrop-blur-sm rounded-xl p-4 border transition-all duration-500 ${
-                    securityMode >= 2 
-                      ? 'bg-yellow-50/80 border-yellow-200' 
-                      : 'bg-gray-50/80 border-gray-200 opacity-50'
-                  }`}
-                  animate={securityMode >= 2 ? {
-                    borderColor: ["rgba(251, 191, 36, 0.3)", "rgba(251, 191, 36, 0.6)", "rgba(251, 191, 36, 0.3)"]
-                  } : {}}
-                  transition={{ duration: 2, repeat: Infinity }}
-                >
-                  <h5 className={`text-sm font-bold mb-2 ${
-                    securityMode >= 2 ? 'text-yellow-700' : 'text-gray-600'
-                  }`}>
-                    🔒 AES Encrypted
-                  </h5>
-                  <div className="text-xs font-mono text-slate-600">
-                    {securityMode >= 2 ? (
-                      <>a8f5f167f44f...<br/>256-bit CBC<br/>Encrypted ✓</>
-                    ) : (
-                      <>No Encryption<br/>Vulnerable<br/>Plain Text ⚠️</>
-                    )}
-                  </div>
-                </motion.div>
-
-                {/* HMAC Protected */}
-                <motion.div 
-                  className={`backdrop-blur-sm rounded-xl p-4 border transition-all duration-500 ${
-                    securityMode === 3 
-                      ? 'bg-green-50/80 border-green-200' 
-                      : 'bg-gray-50/80 border-gray-200 opacity-50'
-                  }`}
-                  animate={securityMode === 3 ? {
-                    borderColor: ["rgba(34, 197, 94, 0.3)", "rgba(34, 197, 94, 0.6)", "rgba(34, 197, 94, 0.3)"]
-                  } : {}}
-                  transition={{ duration: 2, repeat: Infinity, delay: 0.3 }}
-                >
-                  <h5 className={`text-sm font-bold mb-2 ${
-                    securityMode === 3 ? 'text-green-700' : 'text-gray-600'
-                  }`}>
-                    🛡️ HMAC Protected
-                  </h5>
-                  <div className="text-xs font-mono text-slate-600">
-                    {securityMode === 3 ? (
-                      <>b4a7c3e9f2d8...<br/>SHA-256 Hash<br/>Tamper-Proof ✓</>
-                    ) : (
-                      <>No Verification<br/>Can be Modified<br/>Vulnerable ⚠️</>
-                    )}
-                  </div>
-                </motion.div>
-              </div>
-            </div>
-          </div>
-
-          {/* Security Status Bar */}
-          <div className="mt-8 p-4 rounded-xl border-2 border-dashed border-slate-300">
-            <div className="flex items-center justify-between">
-              <div className="flex items-center gap-3">
-                <span className="text-2xl">{getSecurityStatus().emoji}</span>
-                <div>
-                  <h4 className="font-bold text-slate-900">Current Security Level</h4>
-                  <p className="text-sm text-slate-600">{getSecurityStatus().name} - {getSecurityStatus().status}</p>
                 </div>
-              </div>
-              
-              <div className="text-right">
-                <div className={`inline-block px-4 py-2 rounded-full text-sm font-medium ${
-                  securityMode === 1 ? 'bg-red-100 text-red-800' :
-                  securityMode === 2 ? 'bg-yellow-100 text-yellow-800' :
-                  'bg-green-100 text-green-800'
-                }`}>
-                  Security Level: {securityMode}/3
-                </div>
-              </div>
-            </div>
-          </div>
-        </motion.div>
+              </motion.div>
+           </div>
+        </div>
 
-        {/* Quick Actions - Full Width */}
-        <motion.div
-          className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6"
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.6 }}
-        >
-          <Link to="/security">
-            <motion.div
-              className="bg-gradient-to-br from-purple-50 to-purple-100 rounded-2xl shadow-xl border border-purple-200 p-8 hover:shadow-2xl transition-all cursor-pointer group"
-              whileHover={{ y: -5, scale: 1.02 }}
-              whileTap={{ scale: 0.98 }}
-            >
-              <div className="text-center">
-                <div className="p-4 bg-purple-500 rounded-2xl mx-auto w-fit mb-4 group-hover:bg-purple-600 transition-colors">
-                  <ShieldCheckIcon className="h-8 w-8 text-white" />
+        {/* Quick Actions Navigation */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 pb-8">
+          {[
+            { to: "/security", icon: ShieldCheckIcon, label: "Security", desc: "Protocol Config", color: "purple" },
+            { to: "/esp32", icon: BoltIcon, label: "Live Data", desc: "ESP32 Monitor", color: "blue" },
+            { to: "/analytics", icon: null, emoji: "📊", label: "Analytics", desc: "Trend Analysis", color: "emerald" },
+            { to: "/devices", icon: null, emoji: "📱", label: "Devices", desc: "Device Manager", color: "orange" }
+          ].map((item, i) => (
+            <Link key={i} to={item.to} className="group">
+              <motion.div
+                className={`bg-white rounded-[2rem] p-8 border border-slate-200 transition-all hover:shadow-2xl hover:shadow-${item.color}-100 hover:-translate-y-2`}
+                whileTap={{ scale: 0.98 }}
+              >
+                <div className={`w-16 h-16 bg-${item.color}-50 rounded-3xl flex items-center justify-center text-3xl mb-6 shadow-sm group-hover:scale-110 transition-transform`}>
+                  {item.icon ? <item.icon className={`h-8 w-8 text-${item.color}-600`} /> : item.emoji}
                 </div>
-                <h3 className="text-xl font-bold text-slate-900 mb-2">Security Center</h3>
-                <p className="text-sm text-slate-600 mb-4">Configure encryption modes and security settings</p>
-                <div className="text-xs text-purple-600 font-medium">
-                  Current: {getSecurityStatus().name}
-                </div>
-              </div>
-            </motion.div>
-          </Link>
-
-          <Link to="/esp32">
-            <motion.div
-              className="bg-gradient-to-br from-blue-50 to-blue-100 rounded-2xl shadow-xl border border-blue-200 p-8 hover:shadow-2xl transition-all cursor-pointer group"
-              whileHover={{ y: -5, scale: 1.02 }}
-              whileTap={{ scale: 0.98 }}
-            >
-              <div className="text-center">
-                <div className="p-4 bg-blue-500 rounded-2xl mx-auto w-fit mb-4 group-hover:bg-blue-600 transition-colors">
-                  <BoltIcon className="h-8 w-8 text-white" />
-                </div>
-                <h3 className="text-xl font-bold text-slate-900 mb-2">ESP32 Monitor</h3>
-                <p className="text-sm text-slate-600 mb-4">Real-time sensor data and detailed analytics</p>
-                <div className="text-xs text-blue-600 font-medium">
-                  Status: Connected
-                </div>
-              </div>
-            </motion.div>
-          </Link>
-
-          <Link to="/analytics">
-            <motion.div
-              className="bg-gradient-to-br from-green-50 to-green-100 rounded-2xl shadow-xl border border-green-200 p-8 hover:shadow-2xl transition-all cursor-pointer group"
-              whileHover={{ y: -5, scale: 1.02 }}
-              whileTap={{ scale: 0.98 }}
-            >
-              <div className="text-center">
-                <div className="p-4 bg-green-500 rounded-2xl mx-auto w-fit mb-4 group-hover:bg-green-600 transition-colors">
-                  <span className="text-2xl text-white">📊</span>
-                </div>
-                <h3 className="text-xl font-bold text-slate-900 mb-2">Analytics</h3>
-                <p className="text-sm text-slate-600 mb-4">Health trends and data visualization</p>
-                <div className="text-xs text-green-600 font-medium">
-                  Charts & Reports
-                </div>
-              </div>
-            </motion.div>
-          </Link>
-
-          <Link to="/devices">
-            <motion.div
-              className="bg-gradient-to-br from-orange-50 to-orange-100 rounded-2xl shadow-xl border border-orange-200 p-8 hover:shadow-2xl transition-all cursor-pointer group"
-              whileHover={{ y: -5, scale: 1.02 }}
-              whileTap={{ scale: 0.98 }}
-            >
-              <div className="text-center">
-                <div className="p-4 bg-orange-500 rounded-2xl mx-auto w-fit mb-4 group-hover:bg-orange-600 transition-colors">
-                  <span className="text-2xl text-white">📱</span>
-                </div>
-                <h3 className="text-xl font-bold text-slate-900 mb-2">Device Manager</h3>
-                <p className="text-sm text-slate-600 mb-4">Manage connected IoT devices</p>
-                <div className="text-xs text-orange-600 font-medium">
-                  1 Device Active
-                </div>
-              </div>
-            </motion.div>
-          </Link>
-        </motion.div>
+                <h3 className="text-xl font-black text-slate-900 mb-1">{item.label}</h3>
+                <p className="text-sm font-bold text-slate-400 uppercase tracking-widest">{item.desc}</p>
+              </motion.div>
+            </Link>
+          ))}
+        </div>
       </div>
     </div>
   );
